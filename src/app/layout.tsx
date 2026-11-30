@@ -6,6 +6,7 @@ import MetaPixel from "../components/MetaPixel";
 import GoogleTag from "../components/GoogleTag";
 import RastreioGoogleAds from "../components/RastreioGoogleAds";
 import RastreioMetaAds from "../components/RastreioMetaAds";
+import Clarity from "../components/Clarity";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -85,6 +86,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col">
         <MetaPixel />
         <GoogleTag />
+        <Clarity />
         <RastreioGoogleAds site="NP" />
         <RastreioMetaAds site="NP" />
         <a
