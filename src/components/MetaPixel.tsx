@@ -11,12 +11,15 @@ declare global {
 }
 
 export default function MetaPixel() {
-  // Conta como "Contato" todo clique em link de WhatsApp
+  // Todo clique em link de WhatsApp vira o evento personalizado "CliqueWhatsApp".
+  // O pixel está na categoria saúde, e a Meta descarta o evento padrão "Contact"
+  // ("restricted event ... suppressed"). O nome é neutro e o evento vai sem
+  // parâmetros, para não levar nenhum dado de saúde.
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
       const link = (e.target as HTMLElement).closest("a");
       if (link && link.href.includes("wa.me")) {
-        window.fbq?.("track", "Contact");
+        window.fbq?.("trackCustom", "CliqueWhatsApp");
       }
     };
     document.addEventListener("click", onClick);
