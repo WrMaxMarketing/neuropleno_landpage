@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { siteUrl } from "@/lib/site-url";
+import ConversaoDrFrederico from "./ConversaoDrFrederico";
 import s from "./dr-frederico.module.css";
 
 // Página do Dr. Frederico Prado, usada como destino de anúncios.
@@ -68,6 +69,7 @@ const dados = {
 export default function PaginaDrFrederico() {
   return (
     <div className={s.p}>
+      <ConversaoDrFrederico />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(dados) }}
